@@ -1,0 +1,144 @@
+package View;
+
+//== IMPORTS ==//
+import java.time.LocalDateTime;
+import java.util.Scanner;
+
+import Model.Rooms.Puzzle;
+import Model.Rooms.Room;
+
+public class AdminView {
+
+    private Scanner scnr;
+
+    public AdminView(Scanner sncr) {
+        this.scnr = sncr;
+    }
+
+    //== GENERAL DISPLAY METHODS ==//
+
+    public void displayWelcome(String username) {
+        System.out.println("Welcome " + username + "!");
+        System.out.println("====== Admin View ======");
+    }
+
+    public void displayMessage(String msg) {
+        System.out.println(msg);
+    }
+
+    public void displayError(String msg) {
+        System.out.println("ERROR: " + msg);
+    }
+
+    public int getSelection() {
+        return parseInt();
+    }
+
+    public LocalDateTime getDateTime() {
+        System.out.print("Enter reservation date and time (yyyy-MM-ddTHH:mm): ");
+        return LocalDateTime.parse(scnr.nextLine());
+    }
+
+    public int getRoomId() {
+        System.out.print("Enter Room ID: ");
+        return parseInt();
+    }
+
+    public void displayRooms() {
+        //TODO Display all rooms
+    }
+
+    public void displayLeaderboard() {
+        //TODO Display leaderboard
+    }
+
+    public void displayStatistics() {
+        //TODO Display statistics
+    }
+
+    //== HINT METHODS ==//
+
+    public String getHintContent() {
+        System.out.print("Enter hint content: ");
+        return scnr.nextLine();
+    }
+
+    public int getHintPriority() {
+        System.out.print("Enter hint priority: ");
+        return parseInt();
+    }
+
+    //== ROOM METHODS ==//
+
+    public void displayRoom(Room room) {
+        //TODO Display room information
+    }
+
+    public String getRoomTheme() {
+        System.out.print("Enter room theme: ");
+        return scnr.nextLine();
+    }
+
+    public int getRoomTimeLimit() {
+        System.out.print("Enter room time limit (minutes): ");
+        return parseInt();
+    }
+
+    public int getRoomDifficulty() {
+        System.out.print("Enter room difficulty: ");
+        return parseInt();
+    }
+
+    public int getRoomAgeLimit() {
+        System.out.print("Enter minimum age: ");
+        return parseInt();
+    }
+
+    public boolean getRoomWaiverReq() {
+        System.out.print("Does this room require a waiver? (true/false): ");
+        return Boolean.parseBoolean(scnr.nextLine());
+    }
+
+    public int getRoomCapacity() {
+        System.out.print("Enter room capacity: ");
+        return parseInt();
+    }
+
+    //== PUZZLE METHODS ==//
+
+    public void displayPuzzleInfo(Puzzle puzzle) {
+        //TODO display puzzle info
+    }
+
+    public String getPuzzleAnswer() {
+        System.out.print("Enter Puzzle Answer: ");
+        return scnr.nextLine();
+    }
+
+    public String getPuzzlePrompt() {
+        System.out.print("Enter Puzzle Prompt: ");
+        return scnr.nextLine();
+    }
+
+    public int getPuzzleDifficulty() {
+        System.out.print("Enter Puzzle Answer: ");
+        return parseInt();
+    }
+
+    public int getPuzzleRoom() {
+        System.out.print("Enter Puzzle's Room: ");
+        return parseInt();
+    }
+
+    private int parseInt() {
+        while (true) {
+            System.out.print(">> ");
+            String input = scnr.nextLine().trim();
+            try {
+                return Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Try Again");
+            }
+        }
+    }
+}

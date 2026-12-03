@@ -2,21 +2,17 @@
 import Controller.AdminController;
 import Controller.CustomerController;
 import Controller.GameMasterController;
-
 import Model.AdminModel;
 import Model.CustomerModel;
 import Model.GameMasterModel;
-import Model.Reservations.BookReservation;
 import Model.Reservations.ReservationManager;
 import Model.Rooms.RoomManager;
 import Model.Users.*;
-
 import View.AdminView;
 import View.CustomerView;
 import View.GameMasterView;
-
-import java.util.Scanner;
 import java.time.LocalDate;
+import java.util.Scanner;
 
 public User user = null;
 
@@ -28,7 +24,7 @@ void main() {
     RoomManager rooms = new RoomManager();
     ReservationManager reservationManager = new ReservationManager();
     AdminModel adminModel = new AdminModel(rooms, reservationManager);
-    CustomerModel customerModel = new CustomerModel(reservationManager);
+    CustomerModel customerModel = new CustomerModel(reservationManager, reservationManager, rooms, users);
     GameMasterModel gameMasterModel = new GameMasterModel(reservationManager);
 
     // Create users

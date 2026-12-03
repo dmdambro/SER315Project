@@ -2,13 +2,12 @@ package Model.Reservations;
 
 import Model.Rooms.Room;
 import Model.Users.Team;
-
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.ArrayList;
 import java.util.Map;
 
 public class ReservationManager implements BookReservation, ReservationSchedule{
@@ -73,8 +72,15 @@ public class ReservationManager implements BookReservation, ReservationSchedule{
 
     @Override
     public List<LocalDateTime> getAvailableReservations(Room room) {
-        //TODO Implement
-        return null;
+        List<LocalDateTime> availableReservations = new ArrayList<>();
+        LocalDate day = LocalDate.now();
+        for (LocalTime slot : TIME_SLOTS) {
+            LocalDateTime time = LocalDateTime.of(day, slot);
+            if (isTimeAvailable(room, time)) {
+                availableReservations.add(time);
+            }
+        }
+        return availableReservations;
     }
 
     private List<Reservation> getReservations(Room room) {
@@ -82,8 +88,12 @@ public class ReservationManager implements BookReservation, ReservationSchedule{
     }
 
     private boolean isTimeAvailable(Room room, LocalDateTime time) {
-        //TODO implement
-        return false;
+        for (Reservation reservation : getReservations(room)) {
+            if (reservation.getDateTime().toLocalDate().equals(time.toLocalDate()) && reservation.getDateTime().toLocalTime().equals(time.toLocalTime())) {
+                return false;
+            }
+        }
+        return true;
     }
 
     @Override
@@ -97,8 +107,8 @@ public class ReservationManager implements BookReservation, ReservationSchedule{
     }
 
     @Override
-    public boolean checkCapacity(Reservation reservation) {
-        return reservation.getRoom().getMaxPlayers() >= reservation.getTeam().getTeamSize();
+    public boolean checkCapacity(Room room, int numPlayers) {
+        return numPlayers > 0 && numPlayers <= room.getMaxPlayers();
     }
 
 }

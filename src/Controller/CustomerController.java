@@ -1,8 +1,16 @@
 package Controller;
 
-import Model.Users.User;
 import Model.CustomerModel;
+import Model.Reservations.Reservation;
+import Model.Rooms.Room;
+import Model.Users.Customer;
+import Model.Users.Team;
+import Model.Users.User;
 import View.CustomerView;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 public class CustomerController {
 
@@ -42,7 +50,7 @@ public class CustomerController {
                 break;
 
             case 2:
-                //makeReservation();
+                makeReservation();
                 break;
 
             case 3:
@@ -67,5 +75,135 @@ public class CustomerController {
         }
 
         start();
+    }
+
+    //== MAKE RESERVATION --> MAIN WORKFLOW ==//
+    public void makeReservation()
+    {
+        /*
+            [v] show list of rooms
+            [v] prompt user for room and get selected room 
+            [v] show details of selected room
+            [v] ask user if they will be in a team (yes, no) and get input
+            yes -> [v] get team name, number of members, and details for each team member
+                -> [m] create customer objects and team object with size equal to number of members
+            no -> [m] create customer object for lone customer
+            [m] check if members <= max room capacity
+            yes -> [v] display available dates and times for selected room
+                -> [v] prompt user for selected date/time and get input
+                -> [v] prompt user to confirm reservation (yes, no)
+                yes -> [m] check if date and time are available (yes, no)
+                    yes -> [m] save reservation
+                        -> [v] display confirmation to user 
+                        -> END
+                    no -> [v] display time unavailable error
+                       -> [v] display available dates and times for selected room
+                no -> [v] display reservation not created
+                   -> END
+            no -> [v] display capacity error
+               -> [v] reprompt for team details
+        */
+       // Outer Loop = Room Change target (back to select room)
+        while (true) {
+            view.displayMessage("--- Make Reservation ---");
+            view.displayRooms(model.getRooms());
+
+            int roomID = view.getRoomId();
+            Room room = model.getRoom(roomID);
+            while (room == null) {
+                view.displayError("Room not found. Please try again.\n");
+                roomID = view.getRoomId();
+                room = model.getRoom(roomID);
+            } 
+
+            view.displayRoomDetails(room);
+
+            // Form Exit / Room Change checkpoint (after room selected)
+            int step = view.getReservationStepChoice();
+            if (step == 3) { // Form Exit
+                view.displayMessage("Reservation not created.\n");
+                return;
+            }
+            if (step == 2) { // Change Room -> Clear and Reselect Room
+                continue;
+            }
+
+            // Build Team (One or More Members)
+            Team team;
+            boolean isTeam = view.askYesNo("Are you booking as a team?");
+            if (isTeam) {
+                String teamName = view.getTeamName();
+                int teamSize = view.getTeamSize();
+                while (!model.checkCapacity(room, teamSize)) {
+                    view.displayError("Team size exceeds room capacity. Please try again.\n");
+                    teamSize = view.getTeamSize();
+                }
+                List<Customer> members = new ArrayList<>();
+                for (int i = 0; i < teamSize; i++) {
+                    String memberName = view.getMemberName(i + 1);
+                    LocalDate birthdate = view.getMemberBirthdate(i + 1);
+                    Customer member = model.createGuestCustomer(memberName, birthdate);
+                    members.add(member);
+                }
+                team = model.createTeam(teamName, members);
+            }
+            else {
+                team = model.createSoloTeam((Customer) user);
+            }
+
+            // Form Exit / Room Change checkpoint (after team is assembled)
+            step = view.getReservationStepChoice();
+            if (step == 3) { // Form Exit
+                view.displayMessage("Reservation not created.\n");
+                return;
+            }
+            if (step == 2) { // Change Room -> Clear and Reselect Room
+                continue;
+            }
+
+            // --- Date/time + confirm loop ---
+            while (true) {
+                List<LocalDateTime> slots = model.getAvailableReservations(room);
+                view.displayAvailableTimes(slots);
+                if (slots == null || slots.isEmpty()) {
+                    view.displayError("No available times for this room.\n");
+                    // offer leave or change room
+                    step = view.getReservationStepChoice();
+                    if (step == 3) {
+                        view.displayMessage("Reservation not created.\n");
+                        return;
+                    }
+                    break; // change room or continue → restart outer (reselect room)
+                }
+                int timeIndex = view.getTimeSelection(slots.size());
+                while (timeIndex < 1 || timeIndex > slots.size()) {
+                    view.displayError("Invalid selection. Please try again.\n");
+                    timeIndex = view.getTimeSelection(slots.size());
+                }
+                LocalDateTime chosen = slots.get(timeIndex - 1);
+                // Form Exit / Room Change checkpoint (before confirm)
+                step = view.getReservationStepChoice();
+                if (step == 3) {
+                    view.displayMessage("Reservation not created.\n");
+                    return;
+                }
+                if (step == 2) {
+                    break; // clear and go back to room select
+                }
+                // Confirm reservation (yes/no) — "no" is also Form Exit path
+                if (!view.askYesNo("Confirm this reservation?")) {
+                    view.displayMessage("Reservation not created.\n");
+                    return;
+                }
+                Reservation reservation = model.createReservation(team, room, chosen);
+                if (reservation != null) {
+                    view.displayReservationConfirmation(reservation);
+                    return; // success end
+                }
+                view.displayError("Selected time is unavailable.\n");
+                // loop → display available dates/times again
+            }
+            // broke out of time loop because of Room Change
+        }
     }
 }

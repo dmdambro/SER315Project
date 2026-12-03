@@ -1,7 +1,9 @@
-
 package View;
 
 //== IMPORTS ==//
+import Model.Reservations.Reservation;
+import Model.Rooms.Room;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Scanner;
@@ -34,21 +36,92 @@ public class CustomerView {
         return Integer.parseInt(scnr.nextLine());
     }
 
-    /*
-    public LocalDateTime getDateTime() {
-        // Get reservation date and time from customer
-        return null;
-    }
+    //== RESERVATION METHODS ==//
 
     public int getRoomId() {
-        // Get room ID from customer
-        return 0;
+        System.out.print("Enter Room ID: ");
+        return Integer.parseInt(scnr.nextLine().trim());
     }
 
     public void displayRooms(List<Room> rooms) {
-        // Display available rooms
+        System.out.println("--- Rooms ---");
+        for (Room room : rooms) {
+            System.out.println(room.getRoomId() + ": " + room.getTheme() + " (max " + room.getMaxPlayers() + ")");
+        }
     }
 
+    public void displayRoomDetails(Room room) {
+        System.out.println("--- Room " + room.getRoomId() + " ---");
+        System.out.println("Theme: " + room.getTheme());
+        System.out.println("Max players: " + room.getMaxPlayers());
+        System.out.println("Age limit: " + room.getAgeLimit());
+        System.out.println("Time limit: " + room.getTimeLimitMinutes() + " min");
+        System.out.println("Difficulty: " + room.getDifficulty());
+        System.out.println("");
+    }
+
+    public boolean askYesNo(String prompt) {
+        System.out.print(prompt + " (y/n): ");
+        String input = scnr.nextLine().trim().toLowerCase();
+        return input.equals("y") || input.equals("yes");
+    }
+
+    public String getTeamName() {
+        System.out.print("Enter team name: ");
+        return scnr.nextLine().trim();
+    }
+
+    public int getTeamSize() {
+        System.out.print("Enter number of team members: ");
+        return Integer.parseInt(scnr.nextLine().trim());
+    }
+
+    public String getMemberName(int memberNumber) {
+        System.out.print("Enter name for member " + memberNumber + ": ");
+        return scnr.nextLine().trim();
+    }
+
+    public LocalDate getMemberBirthdate(int memberNumber) {
+        System.out.print("Enter birthdate for member " + memberNumber + " (yyyy-MM-dd): ");
+        return LocalDate.parse(scnr.nextLine().trim());
+    }
+
+    public void displayAvailableTimes(List<LocalDateTime> times) {
+        if (times == null || times.isEmpty()) {
+            System.out.println("No available times.");
+            return;
+        }
+        System.out.println("--- Available times ---");
+        for (int i = 0; i < times.size(); i++) {
+            System.out.println((i + 1) + ". " + times.get(i));
+        }
+    }
+
+    public int getTimeSelection(int maxIndex) {
+        System.out.print("Select a time (1-" + maxIndex + "): ");
+        return Integer.parseInt(scnr.nextLine().trim());
+    }
+
+    public void displayReservationConfirmation(Reservation reservation) {
+        System.out.println("Reservation confirmed!");
+        System.out.println("ID: " + reservation.getReservationID());
+        System.out.println("Room: " + reservation.getRoom().getRoomId());
+        System.out.println("Time: " + reservation.getDateTime());
+        System.out.println("Team: " + reservation.getTeam().getTeamName());
+        System.out.println("");
+    }
+
+    public int getReservationStepChoice() {
+        System.out.println("--- Options ---");
+        System.out.println("1. Continue");
+        System.out.println("2. Change room");
+        System.out.println("3. Cancel reservation");
+        System.out.print(">> ");
+        return Integer.parseInt(scnr.nextLine().trim());
+    }
+
+
+    /*
     //== WAIVER METHODS ==//
 
     public void displayWaiver() {
@@ -59,7 +132,7 @@ public class CustomerView {
         // Ask customer to agree to and sign waiver
         return false;
     }
-
+    
     //== LEADERBOARD AND RESULTS METHODS ==//
 
     public void displayLeaderboard(Leaderboard leaderboard) {

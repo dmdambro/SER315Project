@@ -1,11 +1,116 @@
 package Model;
 
+import Model.Leaderboard;
 import Model.Reservations.BookReservation;
+import Model.Reservations.Reservation;
+import Model.Reservations.ReservationSchedule;
+import Model.Rooms.Hint;
+import Model.Rooms.Puzzle;
+import Model.Rooms.Room;
+import Model.Rooms.RoomManager;
+import Model.Users.Customer;
+import Model.Users.Team;
+import Model.Users.User;
+import Model.Users.UserManager;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
+
 
 public class CustomerModel {
-    private BookReservation reservationBooker;
+    private final BookReservation reservationBooker;
+    private final ReservationSchedule reservationSchedule;
+    private final RoomManager roomManager;
+    private final UserManager userManager;
 
-    public CustomerModel(BookReservation booker) {
+
+
+    public CustomerModel(BookReservation booker, ReservationSchedule schedule, RoomManager rooms, UserManager users) {
         reservationBooker = booker;
+        reservationSchedule = schedule;
+        roomManager = rooms;
+        userManager = users;
     }
+
+    public User register()
+    {
+        return null;
+    }
+
+    public Reservation createReservation(Team team, Room room, LocalDateTime time)
+    {
+        return reservationBooker.create(team, room, time); // null if not available
+    }
+
+    public void updateReservation(Reservation reservation)
+    {
+        return;
+    }
+
+    public void cancelReservation(Reservation reservation)
+    {
+        return;
+    }
+
+    public List<Room> getRooms()
+    {
+        return roomManager.getRooms();
+    }
+
+    public Room getRoom(int roomID)
+    {
+        return roomManager.getRoom(roomID);
+    }
+
+    public List<LocalDateTime> getAvailableReservations(Room room)
+    {
+        return reservationSchedule.getAvailableReservations(room);
+    }
+
+    public Team createSoloTeam(Customer customer)
+    {
+        return new Team(customer.getUsername() + "'s Team", List.of(customer));
+    }
+
+    public Team createTeam(String name,List<Customer> members)
+    {
+        return new Team(name, members);
+    }
+
+    public Customer createGuestCustomer(String name,LocalDate birthdate)
+    {
+        userManager.addCustomer(name, "temp", birthdate);
+        return userManager.findCustomer(name);
+    }
+
+    public boolean checkCapacity(Room room, int numPlayers)
+    {
+        return reservationSchedule.checkCapacity(room, numPlayers);
+    }
+
+    public void signWaiver(Customer customer)
+    {
+        return;
+    }
+
+    public Puzzle getPuzzle()
+    {
+        return null; 
+    }
+
+    public boolean checkAnswer(int sessionID, String answer)
+    {
+        return false;
+    }
+
+    public Hint getHint(int sessionID)
+    {
+        return null;
+    }
+
+    public Leaderboard getLeaderboard()
+    {
+        return null;
+    }   
 }

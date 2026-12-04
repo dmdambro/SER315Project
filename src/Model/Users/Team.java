@@ -49,4 +49,9 @@ public class Team {
     public List<Customer> getTeamMembers() {
         return List.copyOf(teamMembers);
     }
+
+    @Override
+    public String toString() {
+        return teamName;
+    }
 }

@@ -9,7 +9,7 @@ public class Customer extends User {
 
     //== ATTRIBUTES ==//
     private final LocalDate birthdate;
-    private List<Waiver> waivers = new ArrayList<Waiver>();
+    private List<Waiver> signedWaivers = new ArrayList<Waiver>();
 
 
     //== CONSTRUCTOR ==//
@@ -21,11 +21,11 @@ public class Customer extends User {
     //== METHODS ==//
 
     public void signWaiver(Waiver waiver) {
-        waivers.add(waiver);
+        signedWaivers.add(waiver);
     }
 
     public boolean hasSignedWaiver(int roomID) {
-        for (Waiver signed : this.waivers) {
+        for (Waiver signed : this.signedWaivers) {
             if (signed.getRoomWaiverID() == roomID) {
                 return true;
             }

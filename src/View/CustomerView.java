@@ -135,7 +135,12 @@ public class CustomerView implements SessionObserver {
 
     @Override
     public void update(ActiveSession session) {
-        System.out.println("[Player] Session #" + session.getSessionId() + " | " + session.getSessionProgress());
+        if (session.getSessionProgress().equalsIgnoreCase("Session started")) {
+            System.out.println("[Player] Session #" + session.getSessionId() + " | " + session.getSessionProgress());
+        }
+        if (session.getSessionProgress().equalsIgnoreCase("GM Hint")) {
+            System.out.println("[Player] Session #" + session.getSessionId() + " | GM Provided Hint: " + session.getLastGMHint());
+        }
     }
 
 

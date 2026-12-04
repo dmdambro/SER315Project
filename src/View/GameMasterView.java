@@ -21,7 +21,7 @@ public class GameMasterView implements SessionObserver {
     //== GENERAL DISPLAY METHODS ==//
 
     public void displayWelcome(String username) {
-        System.out.println("Welcome " + username + "!");
+        System.out.println("\nWelcome " + username + "!");
         System.out.println("====== GameMaster View ======");
     }
 
@@ -34,7 +34,7 @@ public class GameMasterView implements SessionObserver {
     }
 
     public int getSelection() {
-        return Integer.parseInt(scnr.nextLine());
+        return parseInt();
     }
 
     //== SESSION METHODS ==//
@@ -83,11 +83,8 @@ public class GameMasterView implements SessionObserver {
 
     @Override
     public void update(ActiveSession session) {
-        String puzzle = session.isComplete() ? "done" : session.getPuzzleNumber() + "/" + session.getTotalPuzzles();
-
         // super basic let the gm know a change happened in session # x
-        // should be in view?
-        System.out.println("[GM] Session #" + session.getSessionId());
+        System.out.println("[GM] Session #" + session.getSessionId() + " | Session status changed to: " + session.getSessionProgress());
     }
 
     private int parseInt() {

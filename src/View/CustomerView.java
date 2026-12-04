@@ -36,14 +36,14 @@ public class CustomerView implements SessionObserver {
     }
 
     public int getSelection() {
-        return Integer.parseInt(scnr.nextLine());
+        return parseInt();
     }
 
     //== RESERVATION METHODS ==//
 
     public int getRoomId() {
         System.out.print("Enter Room ID: ");
-        return Integer.parseInt(scnr.nextLine().trim());
+        return parseInt();
     }
 
     public void displayRooms(List<Room> rooms) {
@@ -76,7 +76,7 @@ public class CustomerView implements SessionObserver {
 
     public int getTeamSize() {
         System.out.print("Enter number of team members: ");
-        return Integer.parseInt(scnr.nextLine().trim());
+        return parseInt();
     }
 
     public String getMemberName(int memberNumber) {
@@ -102,7 +102,7 @@ public class CustomerView implements SessionObserver {
 
     public int getTimeSelection(int maxIndex) {
         System.out.print("Select a time (1-" + maxIndex + "): ");
-        return Integer.parseInt(scnr.nextLine().trim());
+        return parseInt();
     }
 
     public void displayReservationConfirmation(Reservation reservation) {
@@ -120,7 +120,7 @@ public class CustomerView implements SessionObserver {
         System.out.println("2. Change room");
         System.out.println("3. Cancel reservation");
         System.out.print(">> ");
-        return Integer.parseInt(scnr.nextLine().trim());
+        return parseInt();
     }
 
     public void displayPuzzle(ActiveSession session) {
@@ -140,6 +140,18 @@ public class CustomerView implements SessionObserver {
         }
         if (session.getSessionProgress().equalsIgnoreCase("GM Hint")) {
             System.out.println("[Player] Session #" + session.getSessionId() + " | GM Provided Hint: " + session.getLastGMHint());
+        }
+    }
+
+    private int parseInt() {
+        while (true) {
+            System.out.print(">> ");
+            String input = scnr.nextLine().trim();
+            try {
+                return Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Try Again");
+            }
         }
     }
 

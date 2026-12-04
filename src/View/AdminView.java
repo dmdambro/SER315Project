@@ -47,8 +47,7 @@ public class AdminView {
 
     public void displayRooms(List<Room> rooms) {
         //TODO Display all rooms
-        for (int i = 0; i < rooms.size(); i++) {
-            Room room = rooms.get(i);
+        for (Room room : rooms) {
             System.out.println("Room " + room.getRoomId() + ":");
             System.out.println("        - Theme: " + room.getTheme());
             System.out.println("        - Difficulty: " + room.getDifficulty());

@@ -11,6 +11,7 @@ import Model.Session.Observer.SessionObserver;
 import Model.Session.Observer.SessionSubject;
 import Model.Users.Customer;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -54,6 +55,7 @@ public class SessionManager implements SessionSubject, SessionMaster, SessionPla
 
     public Statistic endSession(ActiveSession session) {
         boolean roomCompleted = session.isComplete();
+        session.setEndTime(LocalDateTime.now());
         Statistic statistic = new Statistic(
                 session.getSessionId(),
                 session.getTotalTime(),

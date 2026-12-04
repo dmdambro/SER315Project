@@ -226,6 +226,13 @@ public class CustomerController {
             }
 
             view.displayPuzzle(session);
+            String answer = view.getPlayerAnswer();
+            boolean correct = model.checkAnswer(session, answer);
+            if (correct) {
+                view.displayMessage("Correct!\n");
+            } else {
+                view.displayMessage("Incorrect.\n");
+            }
         }
     }
 }

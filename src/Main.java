@@ -7,6 +7,8 @@ import Model.CustomerModel;
 import Model.GameMasterModel;
 import Model.Leaderboard;
 import Model.Reservations.ReservationManager;
+import Model.Rooms.Hint;
+import Model.Rooms.Puzzle;
 import Model.Rooms.RoomManager;
 import Model.Session.SessionManager;
 import Model.Session.SessionPlayer;
@@ -38,7 +40,19 @@ void main() {
     users.addCustomer("Rocky Perez", "abc123", LocalDate.of(1972, 11, 14));
 
     // Create Room
-    rooms.addRoom(1, "default", 90,1, 8, 18, null);
+    List<Hint> r1P1Hints = new ArrayList<>();
+    r1P1Hints.add(new Hint("Really?", 1));
+    r1P1Hints.add(new Hint("Disappointing.", 2));
+
+    List<Puzzle> room1Puzzles = new ArrayList<>();
+    room1Puzzles.add(new Puzzle(1,
+            "2+2?",
+            "4",
+            1,
+            20,
+            r1P1Hints
+            ));
+    rooms.addRoom(1, "default", 90,1, 8, 18, room1Puzzles);
 
     int login = 0;
     //== INITIALIZATION END ==//

@@ -66,8 +66,9 @@ public class GameMasterView {
     }
 
     public void displayReservations(List<Reservation> reservations) {
-        for (Reservation reservation : reservations) {
-            System.out.println("Reservation ID: " + reservation.getReservationID());
+        for (int i = 0; i < reservations.size(); i++) {
+            Reservation reservation = reservations.get(i);
+            System.out.println("["+ (i + 1) + "] Reservation ID: " + reservation.getReservationID());
             System.out.println("       - Customer Name: " + reservation.getTeam());
             System.out.println("       - Team: " + reservation.getTeam());
             System.out.println("");

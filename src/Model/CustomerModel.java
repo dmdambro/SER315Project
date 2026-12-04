@@ -4,12 +4,14 @@ import Model.Leaderboard;
 import Model.Reservations.BookReservation;
 import Model.Reservations.Reservation;
 import Model.Reservations.ReservationSchedule;
+import Model.Reservations.Status;
 import Model.Rooms.Hint;
 import Model.Rooms.Puzzle;
 import Model.Rooms.Room;
 import Model.Rooms.RoomManager;
 import Model.Session.ActiveSession;
 import Model.Session.SessionPlayer;
+import Model.Session.Statistic;
 import Model.Users.Customer;
 import Model.Users.Team;
 import Model.Users.User;
@@ -120,5 +122,11 @@ public class CustomerModel {
 
     public ActiveSession getActiveSession(Customer customer) {
         return userSession.getCustomerSession(customer);
+    }
+
+    public Statistic endSession(ActiveSession session) {
+        session.setStatus("Finished");
+        session.getReservation().setStatus(Status.COMPLETED);
+        return userSession.endSession(session);
     }
 }

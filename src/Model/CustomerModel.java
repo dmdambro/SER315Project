@@ -8,6 +8,7 @@ import Model.Rooms.Hint;
 import Model.Rooms.Puzzle;
 import Model.Rooms.Room;
 import Model.Rooms.RoomManager;
+import Model.Session.ActiveSession;
 import Model.Session.SessionPlayer;
 import Model.Users.Customer;
 import Model.Users.Team;
@@ -115,5 +116,9 @@ public class CustomerModel {
     public Leaderboard getLeaderboard()
     {
         return null;
-    }   
+    }
+
+    public ActiveSession getActiveSession(Customer customer) {
+        return userSession.getCustomerSession(customer);
+    }
 }

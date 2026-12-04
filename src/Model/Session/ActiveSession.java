@@ -18,6 +18,7 @@ public class ActiveSession {
     private final Reservation reservation;
     private final LocalDateTime startTime; // used to calc roomDuration
     private LocalDateTime endTime;
+    private String lastGMHint;
 
     // things to write a Statistic with added on as it goes
     private int puzzleIndex = 0; // used to get the current puzzle from the room (from reservation)
@@ -35,6 +36,7 @@ public class ActiveSession {
         List<Puzzle> puzzles = reservation.getRoom().getPuzzles();
         this.currentPuzzle = puzzles.isEmpty() ? null : puzzles.get(0);
         this.sessionProgress = "Session started";
+        this.lastGMHint = "";
     }
 
     public void attempt(boolean correct) {
@@ -78,6 +80,9 @@ public class ActiveSession {
     public void setEndTime(LocalDateTime endTime) {
         this.endTime = endTime;
     }
+    public void setLastGMHint(String hint) {
+        this.lastGMHint = hint;
+    }
 
     //== GETTERS ==
     public int getSessionId() {
@@ -119,6 +124,7 @@ public class ActiveSession {
     public int getBaseScore() {
         return baseScore;
     }
+    public String getLastGMHint() { return this.lastGMHint; }
 
     public int getTotalTime() {
         return (int)Duration.between(startTime, endTime).toMinutes();

@@ -3,6 +3,8 @@ package View;
 //== IMPORTS ==//
 import Model.Reservations.Reservation;
 import Model.Rooms.Room;
+import Model.Session.ActiveSession;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -118,6 +120,11 @@ public class CustomerView {
         System.out.println("3. Cancel reservation");
         System.out.print(">> ");
         return Integer.parseInt(scnr.nextLine().trim());
+    }
+
+    public void displayPuzzle(ActiveSession session) {
+        System.out.println("----- Puzzle " + session.getPuzzleNumber() + "/" + session.getTotalPuzzles() + " -----");
+        System.out.println(session.getCurrentPuzzle().getPrompt());
     }
 
 

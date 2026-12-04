@@ -105,9 +105,9 @@ public class CustomerModel {
         return null; 
     }
 
-    public boolean checkAnswer(int sessionID, String answer)
+    public boolean checkAnswer(ActiveSession session, String answer)
     {
-        return false;
+        return userSession.checkAnswer(answer, session);
     }
 
     public Hint getHint(int sessionID)

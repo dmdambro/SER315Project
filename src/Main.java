@@ -30,6 +30,12 @@ void main() {
     ReservationManager reservationManager = new ReservationManager();
     Leaderboard leaderboard = new Leaderboard();
     SessionManager userSession = new SessionManager(leaderboard);
+    // attach observers
+    AdminView adminView = new AdminView(scnr);
+    CustomerView customerView = new CustomerView(scnr);
+    GameMasterView gameMasterView = new GameMasterView(scnr);
+    userSession.attach(customerView);
+    userSession.attach(gameMasterView);
     AdminModel adminModel = new AdminModel(rooms, reservationManager);
     CustomerModel customerModel = new CustomerModel(reservationManager, reservationManager, rooms, users, userSession);
     GameMasterModel gameMasterModel = new GameMasterModel(reservationManager, userSession);
@@ -74,8 +80,6 @@ void main() {
 
             case 1:
                 // ADMIN ACCESS
-                AdminView adminView = new AdminView(scnr);
-
                 AdminController adminController = new AdminController(user, adminView, adminModel);
 
                 adminController.start();
@@ -84,8 +88,6 @@ void main() {
 
             case 2:
                 // CUSTOMER ACCESS
-                CustomerView customerView = new CustomerView(scnr);
-
                 CustomerController customerController = new CustomerController(user, customerView, customerModel);
 
                 customerController.start();
@@ -93,8 +95,6 @@ void main() {
                 break;
 
             case 3:
-                GameMasterView gameMasterView = new GameMasterView(scnr);
-
                 GameMasterController gameMasterController = new GameMasterController(user, gameMasterView, gameMasterModel);
 
                 gameMasterController.start();

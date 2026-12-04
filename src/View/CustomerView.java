@@ -4,13 +4,14 @@ package View;
 import Model.Reservations.Reservation;
 import Model.Rooms.Room;
 import Model.Session.ActiveSession;
+import Model.Session.Observer.SessionObserver;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Scanner;
 
-public class CustomerView {
+public class CustomerView implements SessionObserver {
 
     //== ATTRIBUTES ==//
     private Scanner scnr;
@@ -130,6 +131,11 @@ public class CustomerView {
     public String getPlayerAnswer() {
         System.out.print(">> ");
         return scnr.nextLine().trim();
+    }
+
+    @Override
+    public void update(ActiveSession session) {
+        System.out.println("[Player] Session #" + session.getSessionId() + " | " + session.getSessionProgress());
     }
 
 

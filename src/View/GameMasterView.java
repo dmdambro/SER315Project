@@ -4,11 +4,12 @@ package View;
 //== IMPORTS ==//
 import Model.Reservations.Reservation;
 import Model.Session.ActiveSession;
+import Model.Session.Observer.SessionObserver;
 
 import java.util.List;
 import java.util.Scanner;
 
-public class GameMasterView {
+public class GameMasterView implements SessionObserver {
 
     //== ATTRIBUTES ==//
     private Scanner scnr;
@@ -48,6 +49,7 @@ public class GameMasterView {
         for (int i = 0; i < sessions.size(); i++) {
             ActiveSession session = sessions.get(i);
             System.out.println("[" + (i+1) + "] Session ID: " + session.getSessionId());
+            System.out.println("       - Session Status: " + session.getSessionProgress());
             System.out.println("       - Current Puzzle: " + session.getPuzzleNumber());
             System.out.println("");
         }
@@ -77,6 +79,15 @@ public class GameMasterView {
 
     public void displaySessionProgress(ActiveSession session) {
         // Display progress for a specific session
+    }
+
+    @Override
+    public void update(ActiveSession session) {
+        String puzzle = session.isComplete() ? "done" : session.getPuzzleNumber() + "/" + session.getTotalPuzzles();
+
+        // super basic let the gm know a change happened in session # x
+        // should be in view?
+        System.out.println("[GM] Session #" + session.getSessionId());
     }
 
     private int parseInt() {

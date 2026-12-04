@@ -107,6 +107,7 @@ public class CustomerModel {
 
     public boolean checkAnswer(ActiveSession session, String answer)
     {
+        session.setStatus("IN_PROGRESS");
         return userSession.checkAnswer(answer, session);
     }
 

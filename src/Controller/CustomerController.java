@@ -3,6 +3,8 @@ package Controller;
 import Model.CustomerModel;
 import Model.Reservations.Reservation;
 import Model.Rooms.Room;
+import Model.Session.ActiveSession;
+import Model.Session.Statistic;
 import Model.Users.Customer;
 import Model.Users.Team;
 import Model.Users.User;
@@ -36,7 +38,7 @@ public class CustomerController {
         view.displayMessage("2. Make Reservation");
         view.displayMessage("3. Manage Reservations");
         view.displayMessage("4. Sign Waiver");
-        view.displayMessage("5. View Profile");
+        view.displayMessage("5. Join Session");
         view.displayMessage("6. Logout");
 
         // Get Response
@@ -62,7 +64,7 @@ public class CustomerController {
                 break;
 
             case 5:
-                //viewProfile();
+                joinSession();
                 break;
 
             case 6:
@@ -204,6 +206,26 @@ public class CustomerController {
                 // loop → display available dates/times again
             }
             // broke out of time loop because of Room Change
+        }
+    }
+
+    public void joinSession() {
+        ActiveSession session = model.getActiveSession((Customer) user);
+        if (session == null) {
+            view.displayMessage("You do not have any active sessions.\n");
+            return;
+        }
+        view.displayMessage("Joining session...\n");
+
+        while (true) {
+            if (session.isComplete()) {
+                view.displayMessage("Session finished.\n");
+                Statistic stat = model.endSession(session);
+                //TODO DISPLAY STATS
+                return;
+            }
+
+            view.displayPuzzle(session);
         }
     }
 }

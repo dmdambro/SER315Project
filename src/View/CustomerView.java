@@ -5,6 +5,7 @@ import Model.Reservations.Reservation;
 import Model.Rooms.Room;
 import Model.Session.ActiveSession;
 import Model.Session.Observer.SessionObserver;
+import Model.Session.Statistic;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -145,6 +146,16 @@ public class CustomerView implements SessionObserver {
         if (progress.equalsIgnoreCase("GM Hint")) {
             System.out.println("[Player] Session #" + session.getSessionId() + " | GM Provided Hint: " + session.getLastGMHint());
         }
+    }
+
+    public void displayStatistics(Statistic stat) {
+        System.out.println("Session " + stat.getSessionId() + " Statistics:");
+        System.out.println("        - Difficulty : " + stat.getRoomDifficulty());
+        System.out.println("        - Completion time : " + stat.getRoomDurationMinutes() + " minutes");
+        System.out.println("        - Hints used : " + stat.getNumHintsUsed());
+        System.out.println("        - Failed attempts : " + stat.getTotalFailedAttempts() + "/" + stat.getTotalAttempts());
+        System.out.println("        - Puzzles completed : " + stat.getCompletedPuzzles());
+        System.out.println("        - Final Score : " + stat.getFinalScore());
     }
 
     private int parseInt() {

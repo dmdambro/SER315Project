@@ -221,7 +221,7 @@ public class CustomerController {
             if (session.isComplete()) {
                 view.displayMessage("Session finished.\n");
                 Statistic stat = model.endSession(session);
-                //TODO DISPLAY STATS
+                view.displayStatistics(stat);
                 return;
             }
 

@@ -16,7 +16,7 @@ public class Room {
     private int timeLimitMinutes;
     private int difficulty; // Example scale: 1 (easy) to 4 (expert)
     private int maxPlayers;
-    private int ageLimit;
+    private int ageLimit; // Minimum age
     private ScoringStrategy strategy;
     private List<Puzzle> puzzles = new ArrayList<>();
     private boolean requiresWaiver = false;

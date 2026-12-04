@@ -127,6 +127,11 @@ public class CustomerView {
         System.out.println(session.getCurrentPuzzle().getPrompt());
     }
 
+    public String getPlayerAnswer() {
+        System.out.print(">> ");
+        return scnr.nextLine().trim();
+    }
+
 
     /*
     //== WAIVER METHODS ==//

@@ -30,7 +30,7 @@ void main() {
     SessionManager userSession = new SessionManager(leaderboard);
     AdminModel adminModel = new AdminModel(rooms, reservationManager);
     CustomerModel customerModel = new CustomerModel(reservationManager, reservationManager, rooms, users, userSession);
-    GameMasterModel gameMasterModel = new GameMasterModel(reservationManager);
+    GameMasterModel gameMasterModel = new GameMasterModel(reservationManager, userSession);
 
     // Create users
     users.addAdmin("admin01", "admin");
@@ -48,6 +48,9 @@ void main() {
     while (login == 0) {
         //== INPUT GATHERING ==//
         String usernameInput = getUsername(scnr);
+        if (usernameInput.equalsIgnoreCase("exit")) {
+          break;
+        }
         String passwordInput = getPassword(scnr);
 
         //== ATTEMPT LOGIN ==//
@@ -62,7 +65,7 @@ void main() {
                 AdminController adminController = new AdminController(user, adminView, adminModel);
 
                 adminController.start();
-                //login = 0; //reset back to default
+                login = 0; //reset back to default
                 break;
 
             case 2:
@@ -72,7 +75,7 @@ void main() {
                 CustomerController customerController = new CustomerController(user, customerView, customerModel);
 
                 customerController.start();
-                //login = 0; //reset back to default
+                login = 0; //reset back to default
                 break;
 
             case 3:
@@ -81,15 +84,17 @@ void main() {
                 GameMasterController gameMasterController = new GameMasterController(user, gameMasterView, gameMasterModel);
 
                 gameMasterController.start();
-                //login = 0; //reset back to default
+                login = 0; //reset back to default
                 break;
 
             case 0:
+                continue;
             default:
                 // FAILED LOGIN
                 System.out.println("Invalid username or password.");
                 break;
         }
+        System.out.println("Logging out...\n");
     }
 
     //== BREAKDOWN ==//
@@ -97,7 +102,7 @@ void main() {
 }
 
 public String getUsername(Scanner scnr) {
-    System.out.print("Enter username: ");
+    System.out.print("Enter username (\"Exit\" to exit): ");
     return scnr.nextLine();
 }
 

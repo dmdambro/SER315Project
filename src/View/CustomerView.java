@@ -60,7 +60,7 @@ public class CustomerView implements SessionObserver {
         System.out.println("Age limit: " + room.getAgeLimit());
         System.out.println("Time limit: " + room.getTimeLimitMinutes() + " min");
         System.out.println("Difficulty: " + room.getDifficulty());
-        System.out.println("");
+        System.out.println();
     }
 
     public boolean askYesNo(String prompt) {
@@ -111,7 +111,7 @@ public class CustomerView implements SessionObserver {
         System.out.println("Room: " + reservation.getRoom().getRoomId());
         System.out.println("Time: " + reservation.getDateTime());
         System.out.println("Team: " + reservation.getTeam().getTeamName());
-        System.out.println("");
+        System.out.println();
     }
 
     public int getReservationStepChoice() {

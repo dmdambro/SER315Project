@@ -51,7 +51,7 @@ public class GameMasterView implements SessionObserver {
             System.out.println("[" + (i+1) + "] Session ID: " + session.getSessionId());
             System.out.println("       - Session Status: " + session.getSessionProgress());
             System.out.println("       - Current Puzzle: " + session.getPuzzleNumber());
-            System.out.println("");
+            System.out.println();
         }
     }
 
@@ -73,13 +73,14 @@ public class GameMasterView implements SessionObserver {
             System.out.println("["+ (i + 1) + "] Reservation ID: " + reservation.getReservationID());
             System.out.println("       - Customer Name: " + reservation.getTeam());
             System.out.println("       - Team: " + reservation.getTeam());
-            System.out.println("");
+            System.out.println();
         }
     }
 
-    public void displaySessionProgress(ActiveSession session) {
-        // Display progress for a specific session
-    }
+    // not in this prototype
+//    public void displaySessionProgress(ActiveSession session) {
+//        // Display progress for a specific session
+//    }
 
     @Override
     public void update(ActiveSession session) {

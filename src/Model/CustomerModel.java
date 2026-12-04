@@ -1,6 +1,5 @@
 package Model;
 
-import Model.Leaderboard;
 import Model.Reservations.BookReservation;
 import Model.Reservations.Reservation;
 import Model.Reservations.ReservationSchedule;
@@ -51,12 +50,12 @@ public class CustomerModel {
 
     public void updateReservation(Reservation reservation)
     {
-        return;
+
     }
 
     public void cancelReservation(Reservation reservation)
     {
-        return;
+
     }
 
     public List<Room> getRooms()
@@ -97,7 +96,7 @@ public class CustomerModel {
 
     public void signWaiver(Customer customer)
     {
-        return;
+
     }
 
     public Puzzle getPuzzle()

@@ -11,7 +11,6 @@ import Model.Rooms.Hint;
 import Model.Rooms.Puzzle;
 import Model.Rooms.RoomManager;
 import Model.Session.SessionManager;
-import Model.Session.SessionPlayer;
 import Model.Users.*;
 import View.AdminView;
 import View.CustomerView;

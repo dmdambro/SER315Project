@@ -24,6 +24,14 @@ public class GameMasterModel {
         return sessionMaster.start(reservation);
     }
 
+    public void setSessionStatus(ActiveSession session, String status) {
+        sessionMaster.updateStatus(status, session);
+    }
+
+    public void provideHint(ActiveSession session, String hint) {
+        sessionMaster.giveHint(session, hint);
+    }
+
     public List<Reservation> getTodayReservations() {
         return reservationSchedule.getTodayReservations();
     }

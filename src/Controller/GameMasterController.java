@@ -115,12 +115,13 @@ public class GameMasterController {
         if (choice == -1) return;
 
         switch (choice) {
-            case 1:
+            case 0:
                 view.displayMessage("Hint provided. (NOT FUNCTIONAL)");
+                model.provideHint(session, "PLACEHOLDER HINT");
                 break;
-            case 2:
+            case 1:
                 String status = view.getSessionStatus();
-                session.setStatus(status);
+                model.setSessionStatus(session, status);
                 break;
         }
     }

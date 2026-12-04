@@ -33,7 +33,7 @@ public class ActiveSession {
         this.startTime = LocalDateTime.now();
         this.status = "IN_PROGRESS";
         List<Puzzle> puzzles = reservation.getRoom().getPuzzles();
-        this.currentPuzzle = puzzles.get(0);
+        this.currentPuzzle = puzzles.isEmpty() ? null : puzzles.get(0);
         this.sessionProgress = "Session started";
     }
 
@@ -74,6 +74,9 @@ public class ActiveSession {
     }
     public void setSessionProgress(String sessionProgress) {
         this.sessionProgress = sessionProgress;
+    }
+    public void setEndTime(LocalDateTime endTime) {
+        this.endTime = endTime;
     }
 
     //== GETTERS ==

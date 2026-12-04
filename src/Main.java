@@ -45,7 +45,7 @@ void main() {
     users.addCustomer("Rocky Perez", "abc123", LocalDate.of(1972, 11, 14));
 
     // Create Room
-    List<Hint> r1P1Hints = new ArrayList<>();
+    List<Hint> r1P1Hints = new ArrayList<>(); // reuse for testing purposes
     r1P1Hints.add(new Hint("Really?", 1));
     r1P1Hints.add(new Hint("Disappointing.", 2));
 
@@ -57,7 +57,21 @@ void main() {
             20,
             r1P1Hints
             ));
-    rooms.addRoom(1, "default", 90,1, 8, 18, room1Puzzles);
+    room1Puzzles.add(new Puzzle(2,
+            "8+9",
+            "17",
+            1,
+            20,
+            r1P1Hints
+            ));
+    room1Puzzles.add(new Puzzle(3,
+            "6*9",
+            "54",
+            2,
+            40,
+            r1P1Hints
+            ));
+    rooms.addRoom(1, "Math :o", 90,1, 8, 18, room1Puzzles);
 
     int login = 0;
     //== INITIALIZATION END ==//

@@ -37,7 +37,7 @@ public class Puzzle {
 
     //== METHODS ==//
     public boolean isCorrectAnswer(String attempt) {
-        return attempt != null && answer.equalsIgnoreCase(attempt.trim());
+        return answer.equalsIgnoreCase(attempt.trim());
     }
 
     public Hint getHint(int index) {

@@ -5,8 +5,11 @@ import Controller.GameMasterController;
 import Model.AdminModel;
 import Model.CustomerModel;
 import Model.GameMasterModel;
+import Model.Leaderboard;
 import Model.Reservations.ReservationManager;
 import Model.Rooms.RoomManager;
+import Model.Session.SessionManager;
+import Model.Session.SessionPlayer;
 import Model.Users.*;
 import View.AdminView;
 import View.CustomerView;
@@ -23,8 +26,10 @@ void main() {
     UserManager users = new UserManager();
     RoomManager rooms = new RoomManager();
     ReservationManager reservationManager = new ReservationManager();
+    Leaderboard leaderboard = new Leaderboard();
+    SessionManager userSession = new SessionManager(leaderboard);
     AdminModel adminModel = new AdminModel(rooms, reservationManager);
-    CustomerModel customerModel = new CustomerModel(reservationManager, reservationManager, rooms, users);
+    CustomerModel customerModel = new CustomerModel(reservationManager, reservationManager, rooms, users, userSession);
     GameMasterModel gameMasterModel = new GameMasterModel(reservationManager);
 
     // Create users

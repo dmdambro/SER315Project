@@ -69,8 +69,16 @@ public class CustomerView implements SessionObserver {
 
     public boolean askYesNo(String prompt) {
         System.out.print(prompt + " (y/n): ");
-        String input = scnr.nextLine().trim().toLowerCase();
-        return input.equals("y") || input.equals("yes");
+        while (true) {
+            String input = scnr.nextLine().trim().toLowerCase();
+            if (input.equalsIgnoreCase("y") || input.equalsIgnoreCase("yes")) {
+                return true;
+            } else if (input.equalsIgnoreCase("n") || input.equalsIgnoreCase(("no"))) {
+                return false;
+            }
+            System.out.println("Invalid input. Try Again");
+            System.out.print(">> ");
+        }
     }
 
     public String getTeamName() {
@@ -123,7 +131,6 @@ public class CustomerView implements SessionObserver {
         System.out.println("1. Continue");
         System.out.println("2. Change room");
         System.out.println("3. Cancel reservation");
-        System.out.print(">> ");
         return parseInt();
     }
 

@@ -1,12 +1,11 @@
 package View;
 
 //== IMPORTS ==//
+import Model.Rooms.Puzzle;
+import Model.Rooms.Room;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Scanner;
-
-import Model.Rooms.Puzzle;
-import Model.Rooms.Room;
 
 public class AdminView {
 
@@ -55,11 +54,16 @@ public class AdminView {
     }
 
     public void displayLeaderboard() {
-        //TODO Display leaderboard
+        System.out.println("=======Leaderboard=======");
+        System.out.println("DISPLAY LEADERBOARD HERE");
+        System.out.println("=========================");
+
     }
 
     public void displayStatistics() {
-        //TODO Display statistics
+        System.out.println("======Leaderboard======");
+        System.out.println("DISPLAY STATISTICS HERE");
+        System.out.println("=======================");
     }
 
     //== HINT METHODS ==//

@@ -32,7 +32,8 @@ public class AdminController {
         view.displayMessage("2. Manage Puzzles");
         view.displayMessage("3. Manage Hints");
         view.displayMessage("4. Manage Reservations");
-        view.displayMessage("5. Logout");
+        view.displayMessage("5. Manage Leaderboard");
+        view.displayMessage("6. Logout");
 
         // Get Response
         int selection = view.getSelection();
@@ -57,6 +58,10 @@ public class AdminController {
                 break;
 
             case 5:
+                manageLeaderboard();
+                break;
+
+            case 6:
                 logout();
                 return;
 
@@ -159,7 +164,7 @@ public class AdminController {
 
     //Manage leaderboard
     public void manageLeaderboard() {
-
+        view.displayLeaderboard();
     }
 
     public void manageReservations() {

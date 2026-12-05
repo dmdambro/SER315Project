@@ -4,7 +4,6 @@ package Model;
 
 import Model.Reservations.ReservationManager;
 import Model.Rooms.*;
-
 import java.util.List;
 
 public class AdminModel {
@@ -37,7 +36,7 @@ public class AdminModel {
     //== PUZZLE MANAGEMENT ==//
 
     public void addPuzzle() {
-
+        
     }
 
     public void removePuzzle() {

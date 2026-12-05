@@ -171,7 +171,7 @@ public class CustomerView implements SessionObserver {
     }
 
 
-    /*
+    
     //== WAIVER METHODS ==//
 
     public void displayWaiver() {
@@ -207,6 +207,6 @@ public class CustomerView implements SessionObserver {
     public void displayHint(Hint hint) {
         // Display hint information
     }
-    */
+    
 }
 

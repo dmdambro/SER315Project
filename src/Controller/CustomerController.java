@@ -164,18 +164,20 @@ public class CustomerController {
 
             // --- Date/time + confirm loop ---
             while (true) {
+                // Display Available room times and
                 List<LocalDateTime> slots = model.getAvailableReservations(room);
                 view.displayAvailableTimes(slots);
                 if (slots == null || slots.isEmpty()) {
-                    view.displayError("No available times for this room.\n");
                     // offer leave or change room
-                    step = view.getReservationStepChoice();
-                    if (step == 3) {
+                    step = view.getReservationNoTimeChoice();
+                    if (step == 1) { // Change room -> reselect room
+                        break;
+                    } else if (step == 2) { // Cancel reservation
                         view.displayMessage("Reservation not created.\n");
                         return;
                     }
-                    break; // change room or continue → restart outer (reselect room)
                 }
+
                 int timeIndex = view.getTimeSelection(slots.size());
                 while (timeIndex < 1 || timeIndex > slots.size()) {
                     view.displayError("Invalid selection. Please try again.\n");

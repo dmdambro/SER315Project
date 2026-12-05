@@ -103,7 +103,7 @@ public class CustomerView implements SessionObserver {
 
     public void displayAvailableTimes(List<LocalDateTime> times) {
         if (times == null || times.isEmpty()) {
-            System.out.println("No available times.");
+            displayError("No available times.");
             return;
         }
         System.out.println("--- Available times ---");

@@ -182,13 +182,14 @@ public class CustomerController {
                 LocalDateTime chosen = slots.get(timeIndex - 1);
                 // Form Exit / Room Change checkpoint (before confirm)
                 step = view.getReservationStepChoice();
-                if (step == 3) {
+                if (step == 3) { // cancel reservation
                     view.displayMessage("Reservation not created.\n");
                     return;
                 }
                 if (step == 2) {
                     break; // clear and go back to room select
                 }
+
                 // Confirm reservation (yes/no) — "no" is also Form Exit path
                 if (!view.askYesNo("Confirm this reservation?")) {
                     view.displayMessage("Reservation not created.\n");

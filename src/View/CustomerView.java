@@ -12,6 +12,7 @@ import Model.Session.Statistic;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Scanner;
 
@@ -98,7 +99,14 @@ public class CustomerView implements SessionObserver {
 
     public LocalDate getMemberBirthdate(int memberNumber) {
         System.out.print("Enter birthdate for member " + memberNumber + " (yyyy-MM-dd): ");
-        return LocalDate.parse(scnr.nextLine().trim());
+        while (true) {
+            try {
+                return LocalDate.parse(scnr.nextLine().trim());
+            } catch (DateTimeParseException e) {
+                displayError("Invalid time format. Ensure format is in yyyy-MM-dd (e.g. 2000-01-01)");
+            }
+            System.out.print(">> ");
+        }
     }
 
     public void displayAvailableTimes(List<LocalDateTime> times) {

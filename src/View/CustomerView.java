@@ -140,6 +140,19 @@ public class CustomerView implements SessionObserver {
         return step;
     }
 
+    public int getReservationNoTimeChoice() {
+        displayMessage("--- Options ---");
+        displayMessage("1. Change room");
+        displayMessage("2. Cancel reservation");
+
+        // CHECK FOR VALID INPUT
+        int step;
+        while ((step = parseInt()) < 1 || step > 2) {
+            displayError("Invalid input. Try again");
+        }
+        return step;
+    }
+
     public void displayPuzzle(ActiveSession session) {
         System.out.println("----- Puzzle " + session.getPuzzleNumber() + "/" + session.getTotalPuzzles() + " -----");
         System.out.println(session.getCurrentPuzzle().getPrompt());

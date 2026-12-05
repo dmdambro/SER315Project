@@ -76,7 +76,7 @@ public class CustomerView implements SessionObserver {
             } else if (input.equalsIgnoreCase("n") || input.equalsIgnoreCase(("no"))) {
                 return false;
             }
-            System.out.println("Invalid input. Try Again");
+            displayError("Invalid input. Try Again");
             System.out.print(">> ");
         }
     }
@@ -131,7 +131,13 @@ public class CustomerView implements SessionObserver {
         System.out.println("1. Continue");
         System.out.println("2. Change room");
         System.out.println("3. Cancel reservation");
-        return parseInt();
+        int step = parseInt();
+        // ensure input is always within range 1-3 and not some other ASCII value
+        while (step < 1 || step > 3) {
+                displayError("Invalid Input. Try Again");
+                step = parseInt();
+            }
+        return step;
     }
 
     public void displayPuzzle(ActiveSession session) {
@@ -175,7 +181,7 @@ public class CustomerView implements SessionObserver {
             try {
                 return Integer.parseInt(input);
             } catch (NumberFormatException e) {
-                System.out.println("Invalid input. Try Again");
+                displayError("Invalid input. Try Again");
             }
         }
     }

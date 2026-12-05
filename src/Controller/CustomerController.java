@@ -179,10 +179,6 @@ public class CustomerController {
                 }
 
                 int timeIndex = view.getTimeSelection(slots.size());
-                while (timeIndex < 1 || timeIndex > slots.size()) {
-                    view.displayError("Invalid selection. Please try again.\n");
-                    timeIndex = view.getTimeSelection(slots.size());
-                }
                 LocalDateTime chosen = slots.get(timeIndex - 1);
                 // Form Exit / Room Change checkpoint (before confirm)
                 step = view.getReservationStepChoice();

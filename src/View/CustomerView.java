@@ -114,7 +114,11 @@ public class CustomerView implements SessionObserver {
 
     public int getTimeSelection(int maxIndex) {
         System.out.print("Select a time (1-" + maxIndex + "): ");
-        return parseInt();
+        int timeIndex;
+        while ((timeIndex = parseInt()) < 1 || timeIndex > maxIndex) {
+            displayError("Invalid selection. Please try again.");
+        }
+        return timeIndex;
     }
 
     public void displayReservationConfirmation(Reservation reservation) {

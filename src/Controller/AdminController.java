@@ -12,6 +12,8 @@ public class AdminController {
     private final User user;
     private final AdminView view;
     private final AdminModel model;
+    private static final String GREEN = "\u001B[32m";
+    private static final String RESET = "\u001B[0m";
 
     //== CONSTRUCTOR ==//
     public AdminController(User user, AdminView view, AdminModel model) {
@@ -32,7 +34,8 @@ public class AdminController {
         view.displayMessage("2. Manage Puzzles");
         view.displayMessage("3. Manage Hints");
         view.displayMessage("4. Manage Reservations");
-        view.displayMessage("5. Logout");
+        view.displayMessage("5. Manage Leaderboard");
+        view.displayMessage("6. Logout");
 
         // Get Response
         int selection = view.getSelection();
@@ -57,6 +60,10 @@ public class AdminController {
                 break;
 
             case 5:
+                manageLeaderboard();
+                break;
+
+            case 6:
                 logout();
                 return;
 
@@ -153,13 +160,13 @@ public class AdminController {
                 model.getRoom(roomID).setScoringStrategy(new CompetitiveScoringStrategy());
         }
 
-        view.displayMessage("Room " + roomID + " scoring strategy successfully changed\n");
+        view.displayMessage(GREEN + "Room " + roomID + " scoring strategy successfully changed\n" + RESET);
 
     }
 
     //Manage leaderboard
     public void manageLeaderboard() {
-
+        view.displayLeaderboard();
     }
 
     public void manageReservations() {

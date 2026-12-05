@@ -1,7 +1,10 @@
 package View;
 
 //== IMPORTS ==//
+import Model.Leaderboard;
 import Model.Reservations.Reservation;
+import Model.Rooms.Hint;
+import Model.Rooms.Puzzle;
 import Model.Rooms.Room;
 import Model.Session.ActiveSession;
 import Model.Session.Observer.SessionObserver;
@@ -9,13 +12,17 @@ import Model.Session.Statistic;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Scanner;
 
 public class CustomerView implements SessionObserver {
 
     //== ATTRIBUTES ==//
-    private Scanner scnr;
+    private final Scanner scnr;
+    private static final String RED = "\u001B[41m";
+    private static final String GREEN = "\u001B[32m";
+    private static final String RESET = "\u001B[0m";
 
     public CustomerView(Scanner sncr) {
         this.scnr = sncr;
@@ -33,7 +40,7 @@ public class CustomerView implements SessionObserver {
     }
 
     public void displayError(String msg) {
-        System.out.println("ERROR: " + msg);
+        System.out.println(RED + "ERROR: " + msg + RESET);
     }
 
     public int getSelection() {
@@ -66,8 +73,16 @@ public class CustomerView implements SessionObserver {
 
     public boolean askYesNo(String prompt) {
         System.out.print(prompt + " (y/n): ");
-        String input = scnr.nextLine().trim().toLowerCase();
-        return input.equals("y") || input.equals("yes");
+        while (true) {
+            String input = scnr.nextLine().trim().toLowerCase();
+            if (input.equalsIgnoreCase("y") || input.equalsIgnoreCase("yes")) {
+                return true;
+            } else if (input.equalsIgnoreCase("n") || input.equalsIgnoreCase(("no"))) {
+                return false;
+            }
+            displayError("Invalid input. Try Again");
+            System.out.print(">> ");
+        }
     }
 
     public String getTeamName() {
@@ -87,12 +102,19 @@ public class CustomerView implements SessionObserver {
 
     public LocalDate getMemberBirthdate(int memberNumber) {
         System.out.print("Enter birthdate for member " + memberNumber + " (yyyy-MM-dd): ");
-        return LocalDate.parse(scnr.nextLine().trim());
+        while (true) {
+            try {
+                return LocalDate.parse(scnr.nextLine().trim());
+            } catch (DateTimeParseException e) {
+                displayError("Invalid time format. Ensure format is in yyyy-MM-dd (e.g. 2000-01-01)");
+            }
+            System.out.print(">> ");
+        }
     }
 
     public void displayAvailableTimes(List<LocalDateTime> times) {
         if (times == null || times.isEmpty()) {
-            System.out.println("No available times.");
+            displayError("No available times.");
             return;
         }
         System.out.println("--- Available times ---");
@@ -103,11 +125,15 @@ public class CustomerView implements SessionObserver {
 
     public int getTimeSelection(int maxIndex) {
         System.out.print("Select a time (1-" + maxIndex + "): ");
-        return parseInt();
+        int timeIndex;
+        while ((timeIndex = parseInt()) < 1 || timeIndex > maxIndex) {
+            displayError("Invalid selection. Please try again.");
+        }
+        return timeIndex;
     }
 
     public void displayReservationConfirmation(Reservation reservation) {
-        System.out.println("Reservation confirmed!");
+        System.out.println(GREEN + "Reservation confirmed!" + RESET);
         System.out.println("ID: " + reservation.getReservationID());
         System.out.println("Room: " + reservation.getRoom().getRoomId());
         System.out.println("Time: " + reservation.getDateTime());
@@ -120,8 +146,26 @@ public class CustomerView implements SessionObserver {
         System.out.println("1. Continue");
         System.out.println("2. Change room");
         System.out.println("3. Cancel reservation");
-        System.out.print(">> ");
-        return parseInt();
+        int step = parseInt();
+        // ensure input is always within range 1-3 and not some other ASCII value
+        while (step < 1 || step > 3) {
+                displayError("Invalid Input. Try Again");
+                step = parseInt();
+            }
+        return step;
+    }
+
+    public int getReservationNoTimeChoice() {
+        displayMessage("--- Options ---");
+        displayMessage("1. Change room");
+        displayMessage("2. Cancel reservation");
+
+        // CHECK FOR VALID INPUT
+        int step;
+        while ((step = parseInt()) < 1 || step > 2) {
+            displayError("Invalid input. Try again");
+        }
+        return step;
     }
 
     public void displayPuzzle(ActiveSession session) {
@@ -165,13 +209,13 @@ public class CustomerView implements SessionObserver {
             try {
                 return Integer.parseInt(input);
             } catch (NumberFormatException e) {
-                System.out.println("Invalid input. Try Again");
+                displayError("Invalid input. Try Again");
             }
         }
     }
 
 
-    /*
+    
     //== WAIVER METHODS ==//
 
     public void displayWaiver() {
@@ -207,6 +251,6 @@ public class CustomerView implements SessionObserver {
     public void displayHint(Hint hint) {
         // Display hint information
     }
-    */
+    
 }
 

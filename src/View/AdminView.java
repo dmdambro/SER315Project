@@ -1,16 +1,17 @@
 package View;
 
 //== IMPORTS ==//
+import Model.Rooms.Puzzle;
+import Model.Rooms.Room;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Scanner;
 
-import Model.Rooms.Puzzle;
-import Model.Rooms.Room;
-
 public class AdminView {
 
-    private Scanner scnr;
+    private final Scanner scnr;
+    private static final String RED = "\u001B[41m";
+    private static final String RESET = "\u001B[0m";
 
     public AdminView(Scanner sncr) {
         this.scnr = sncr;
@@ -28,7 +29,7 @@ public class AdminView {
     }
 
     public void displayError(String msg) {
-        System.out.println("ERROR: " + msg);
+        System.out.println(RED + "ERROR: " + msg + RESET);
     }
 
     public int getSelection() {
@@ -55,11 +56,16 @@ public class AdminView {
     }
 
     public void displayLeaderboard() {
-        //TODO Display leaderboard
+        System.out.println("=======Leaderboard=======");
+        System.out.println("DISPLAY LEADERBOARD HERE");
+        System.out.println("=========================");
+
     }
 
     public void displayStatistics() {
-        //TODO Display statistics
+        System.out.println("======Leaderboard======");
+        System.out.println("DISPLAY STATISTICS HERE");
+        System.out.println("=======================");
     }
 
     //== HINT METHODS ==//
@@ -143,7 +149,7 @@ public class AdminView {
             try {
                 return Integer.parseInt(input);
             } catch (NumberFormatException e) {
-                System.out.println("Invalid input. Try Again");
+                displayError("Invalid input. Try Again");
             }
         }
     }

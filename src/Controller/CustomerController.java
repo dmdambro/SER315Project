@@ -20,6 +20,9 @@ public class CustomerController {
     private final User user;
     private final CustomerView view;
     private final CustomerModel model;
+    private static final String GREEN = "\u001B[32m";
+    private static final String RESET = "\u001B[0m";
+
 
     //== CONSTRUCTOR ==//
     public CustomerController(User user, CustomerView view, CustomerModel model) {
@@ -110,6 +113,7 @@ public class CustomerController {
             view.displayMessage("--- Make Reservation ---");
             view.displayRooms(model.getRooms());
 
+            // SELECT ROOM
             int roomID = view.getRoomId();
             Room room = model.getRoom(roomID);
             while (room == null) {
@@ -118,36 +122,29 @@ public class CustomerController {
                 room = model.getRoom(roomID);
             } 
 
+            // DISPLAY SELECTED ROOM DETAILS
             view.displayRoomDetails(room);
 
             // Form Exit / Room Change checkpoint (after room selected)
             int step = view.getReservationStepChoice();
-            if (step == 3) { // Form Exit
-                view.displayMessage("Reservation not created.\n");
-                return;
-            }
-            if (step == 2) { // Change Room -> Clear and Reselect Room
-                continue;
+            switch (step) {
+                case 1: // Continue to next step
+                    break;
+                case 2: // Change Room -> Clear and Reselect Room
+                    continue;
+                case 3: // Form Exit
+                    view.displayMessage("Reservation not created.\n");
+                    return;
+                default: // shouldn't happen but safe to have
+                    view.displayError("Unknown Error Making Reservation.");
+                    return;
             }
 
             // Build Team (One or More Members)
             Team team;
             boolean isTeam = view.askYesNo("Are you booking as a team?");
             if (isTeam) {
-                String teamName = view.getTeamName();
-                int teamSize = view.getTeamSize();
-                while (!model.checkCapacity(room, teamSize)) {
-                    view.displayError("Team size exceeds room capacity. Please try again.\n");
-                    teamSize = view.getTeamSize();
-                }
-                List<Customer> members = new ArrayList<>();
-                for (int i = 0; i < teamSize; i++) {
-                    String memberName = view.getMemberName(i + 1);
-                    LocalDate birthdate = view.getMemberBirthdate(i + 1);
-                    Customer member = model.createGuestCustomer(memberName, birthdate);
-                    members.add(member);
-                }
-                team = model.createTeam(teamName, members);
+                team = buildTeam(room);
             }
             else {
                 team = model.createSoloTeam((Customer) user);
@@ -155,43 +152,47 @@ public class CustomerController {
 
             // Form Exit / Room Change checkpoint (after team is assembled)
             step = view.getReservationStepChoice();
-            if (step == 3) { // Form Exit
-                view.displayMessage("Reservation not created.\n");
-                return;
-            }
-            if (step == 2) { // Change Room -> Clear and Reselect Room
-                continue;
+            switch (step) {
+                case 1: // Continue to next step
+                    break;
+                case 2: // Change Room -> Clear and Reselect Room
+                    continue;
+                case 3: // Form Exit
+                    view.displayMessage("Reservation not created.\n");
+                    return;
+                default: // shouldn't happen but safe to have
+                    view.displayError("Unknown Error Making Reservation.");
+                    return;
             }
 
             // --- Date/time + confirm loop ---
             while (true) {
+                // Display Available room times and
                 List<LocalDateTime> slots = model.getAvailableReservations(room);
                 view.displayAvailableTimes(slots);
                 if (slots == null || slots.isEmpty()) {
-                    view.displayError("No available times for this room.\n");
                     // offer leave or change room
-                    step = view.getReservationStepChoice();
-                    if (step == 3) {
+                    step = view.getReservationNoTimeChoice();
+                    if (step == 1) { // Change room -> reselect room
+                        break;
+                    } else if (step == 2) { // Cancel reservation
                         view.displayMessage("Reservation not created.\n");
                         return;
                     }
-                    break; // change room or continue → restart outer (reselect room)
                 }
+
                 int timeIndex = view.getTimeSelection(slots.size());
-                while (timeIndex < 1 || timeIndex > slots.size()) {
-                    view.displayError("Invalid selection. Please try again.\n");
-                    timeIndex = view.getTimeSelection(slots.size());
-                }
                 LocalDateTime chosen = slots.get(timeIndex - 1);
                 // Form Exit / Room Change checkpoint (before confirm)
                 step = view.getReservationStepChoice();
-                if (step == 3) {
+                if (step == 3) { // cancel reservation
                     view.displayMessage("Reservation not created.\n");
                     return;
                 }
                 if (step == 2) {
                     break; // clear and go back to room select
                 }
+
                 // Confirm reservation (yes/no) — "no" is also Form Exit path
                 if (!view.askYesNo("Confirm this reservation?")) {
                     view.displayMessage("Reservation not created.\n");
@@ -207,6 +208,24 @@ public class CustomerController {
             }
             // broke out of time loop because of Room Change
         }
+    }
+
+    // makeReservation HELPER FOR TEAM CREATION
+    private Team buildTeam(Room room) {
+        String teamName = view.getTeamName();
+        int teamSize = view.getTeamSize();
+        while (!model.checkCapacity(room, teamSize)) {
+            view.displayError("Team size exceeds room capacity. Please try again.\n");
+            teamSize = view.getTeamSize();
+        }
+        List<Customer> members = new ArrayList<>();
+        for (int i = 0; i < teamSize; i++) {
+            String memberName = view.getMemberName(i + 1);
+            LocalDate birthdate = view.getMemberBirthdate(i + 1);
+            Customer member = model.createGuestCustomer(memberName, birthdate);
+            members.add(member);
+        }
+        return model.createTeam(teamName, members);
     }
 
     public void joinSession() {
@@ -229,7 +248,7 @@ public class CustomerController {
             String answer = view.getPlayerAnswer();
             boolean correct = model.checkAnswer(session, answer);
             if (correct) {
-                view.displayMessage("Correct!\n");
+                view.displayMessage(GREEN + "Correct!\n" + RESET);
             } else {
                 view.displayMessage("Incorrect.\n");
             }

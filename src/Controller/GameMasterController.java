@@ -16,6 +16,8 @@ public class GameMasterController {
     private final User user;
     private final GameMasterView view;
     private final GameMasterModel model;
+    private static final String GREEN = "\u001B[32m";
+    private static final String RESET = "\u001B[0m";
 
     //== CONSTRUCTOR ==//
     public GameMasterController(User user, GameMasterView view, GameMasterModel model) {
@@ -92,7 +94,7 @@ public class GameMasterController {
 
         model.startSession(pendingReservations.get(choice));
 
-        view.displayMessage("Reservation started.");
+        view.displayMessage(GREEN + "Reservation started." + RESET);
     }
 
     public void monitorReservations() {
@@ -116,7 +118,7 @@ public class GameMasterController {
 
         switch (choice) {
             case 0:
-                view.displayMessage("Hint provided. (NOT FUNCTIONAL)");
+                view.displayMessage(GREEN + "Hint provided. (NOT FUNCTIONAL)" + RESET);
                 model.provideHint(session, "PLACEHOLDER HINT");
                 break;
             case 1:
@@ -130,7 +132,7 @@ public class GameMasterController {
     private int getChoice(int size) {
         int choice = view.getSessionId();
         while (choice > size || choice < 0) {
-            view.displayMessage("Invalid selection. Please try again.");
+            view.displayError("Invalid selection. Please try again.");
             choice = view.getSessionId();
         }
         return choice - 1;

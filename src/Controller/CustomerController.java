@@ -110,6 +110,7 @@ public class CustomerController {
             view.displayMessage("--- Make Reservation ---");
             view.displayRooms(model.getRooms());
 
+            // SELECT ROOM
             int roomID = view.getRoomId();
             Room room = model.getRoom(roomID);
             while (room == null) {
@@ -118,36 +119,29 @@ public class CustomerController {
                 room = model.getRoom(roomID);
             } 
 
+            // DISPLAY SELECTED ROOM DETAILS
             view.displayRoomDetails(room);
 
             // Form Exit / Room Change checkpoint (after room selected)
             int step = view.getReservationStepChoice();
-            if (step == 3) { // Form Exit
-                view.displayMessage("Reservation not created.\n");
-                return;
-            }
-            if (step == 2) { // Change Room -> Clear and Reselect Room
-                continue;
+            switch (step) {
+                case 1: // Continue to next step
+                    break;
+                case 2: // Change Room -> Clear and Reselect Room
+                    continue;
+                case 3: // Form Exit
+                    view.displayMessage("Reservation not created.\n");
+                    return;
+                default: // shouldn't happen but safe to have
+                    view.displayError("Unknown Error Making Reservation.");
+                    return;
             }
 
             // Build Team (One or More Members)
             Team team;
             boolean isTeam = view.askYesNo("Are you booking as a team?");
             if (isTeam) {
-                String teamName = view.getTeamName();
-                int teamSize = view.getTeamSize();
-                while (!model.checkCapacity(room, teamSize)) {
-                    view.displayError("Team size exceeds room capacity. Please try again.\n");
-                    teamSize = view.getTeamSize();
-                }
-                List<Customer> members = new ArrayList<>();
-                for (int i = 0; i < teamSize; i++) {
-                    String memberName = view.getMemberName(i + 1);
-                    LocalDate birthdate = view.getMemberBirthdate(i + 1);
-                    Customer member = model.createGuestCustomer(memberName, birthdate);
-                    members.add(member);
-                }
-                team = model.createTeam(teamName, members);
+                team = buildTeam(room);
             }
             else {
                 team = model.createSoloTeam((Customer) user);
@@ -155,12 +149,17 @@ public class CustomerController {
 
             // Form Exit / Room Change checkpoint (after team is assembled)
             step = view.getReservationStepChoice();
-            if (step == 3) { // Form Exit
-                view.displayMessage("Reservation not created.\n");
-                return;
-            }
-            if (step == 2) { // Change Room -> Clear and Reselect Room
-                continue;
+            switch (step) {
+                case 1: // Continue to next step
+                    break;
+                case 2: // Change Room -> Clear and Reselect Room
+                    continue;
+                case 3: // Form Exit
+                    view.displayMessage("Reservation not created.\n");
+                    return;
+                default: // shouldn't happen but safe to have
+                    view.displayError("Unknown Error Making Reservation.");
+                    return;
             }
 
             // --- Date/time + confirm loop ---
@@ -207,6 +206,24 @@ public class CustomerController {
             }
             // broke out of time loop because of Room Change
         }
+    }
+
+    // makeReservation HELPER FOR TEAM CREATION
+    private Team buildTeam(Room room) {
+        String teamName = view.getTeamName();
+        int teamSize = view.getTeamSize();
+        while (!model.checkCapacity(room, teamSize)) {
+            view.displayError("Team size exceeds room capacity. Please try again.\n");
+            teamSize = view.getTeamSize();
+        }
+        List<Customer> members = new ArrayList<>();
+        for (int i = 0; i < teamSize; i++) {
+            String memberName = view.getMemberName(i + 1);
+            LocalDate birthdate = view.getMemberBirthdate(i + 1);
+            Customer member = model.createGuestCustomer(memberName, birthdate);
+            members.add(member);
+        }
+        return model.createTeam(teamName, members);
     }
 
     public void joinSession() {

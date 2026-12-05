@@ -12,6 +12,8 @@ public class AdminController {
     private final User user;
     private final AdminView view;
     private final AdminModel model;
+    private static final String GREEN = "\u001B[32m";
+    private static final String RESET = "\u001B[0m";
 
     //== CONSTRUCTOR ==//
     public AdminController(User user, AdminView view, AdminModel model) {
@@ -158,7 +160,7 @@ public class AdminController {
                 model.getRoom(roomID).setScoringStrategy(new CompetitiveScoringStrategy());
         }
 
-        view.displayMessage("Room " + roomID + " scoring strategy successfully changed\n");
+        view.displayMessage(GREEN + "Room " + roomID + " scoring strategy successfully changed\n" + RESET);
 
     }
 

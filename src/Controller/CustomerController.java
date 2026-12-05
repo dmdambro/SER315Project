@@ -20,6 +20,9 @@ public class CustomerController {
     private final User user;
     private final CustomerView view;
     private final CustomerModel model;
+    private static final String GREEN = "\u001B[32m";
+    private static final String RESET = "\u001B[0m";
+
 
     //== CONSTRUCTOR ==//
     public CustomerController(User user, CustomerView view, CustomerModel model) {
@@ -245,7 +248,7 @@ public class CustomerController {
             String answer = view.getPlayerAnswer();
             boolean correct = model.checkAnswer(session, answer);
             if (correct) {
-                view.displayMessage("Correct!\n");
+                view.displayMessage(GREEN + "Correct!\n" + RESET);
             } else {
                 view.displayMessage("Incorrect.\n");
             }

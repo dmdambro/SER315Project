@@ -20,6 +20,9 @@ public class CustomerView implements SessionObserver {
 
     //== ATTRIBUTES ==//
     private final Scanner scnr;
+    private static final String RED = "\u001B[41m";
+    private static final String GREEN = "\u001B[32m";
+    private static final String RESET = "\u001B[0m";
 
     public CustomerView(Scanner sncr) {
         this.scnr = sncr;
@@ -37,7 +40,7 @@ public class CustomerView implements SessionObserver {
     }
 
     public void displayError(String msg) {
-        System.out.println("ERROR: " + msg);
+        System.out.println(RED + "ERROR: " + msg + RESET);
     }
 
     public int getSelection() {
@@ -130,7 +133,7 @@ public class CustomerView implements SessionObserver {
     }
 
     public void displayReservationConfirmation(Reservation reservation) {
-        System.out.println("Reservation confirmed!");
+        System.out.println(GREEN + "Reservation confirmed!" + RESET);
         System.out.println("ID: " + reservation.getReservationID());
         System.out.println("Room: " + reservation.getRoom().getRoomId());
         System.out.println("Time: " + reservation.getDateTime());

@@ -10,6 +10,8 @@ import java.util.Scanner;
 public class AdminView {
 
     private final Scanner scnr;
+    private static final String RED = "\u001B[41m";
+    private static final String RESET = "\u001B[0m";
 
     public AdminView(Scanner sncr) {
         this.scnr = sncr;
@@ -27,7 +29,7 @@ public class AdminView {
     }
 
     public void displayError(String msg) {
-        System.out.println("ERROR: " + msg);
+        System.out.println(RED + "ERROR: " + msg + RESET);
     }
 
     public int getSelection() {
@@ -147,7 +149,7 @@ public class AdminView {
             try {
                 return Integer.parseInt(input);
             } catch (NumberFormatException e) {
-                System.out.println("Invalid input. Try Again");
+                displayError("Invalid input. Try Again");
             }
         }
     }

@@ -5,8 +5,12 @@ import Controller.GameMasterController;
 import Model.AdminModel;
 import Model.CustomerModel;
 import Model.GameMasterModel;
+import Model.Leaderboard;
 import Model.Reservations.ReservationManager;
+import Model.Rooms.Hint;
+import Model.Rooms.Puzzle;
 import Model.Rooms.RoomManager;
+import Model.Session.SessionManager;
 import Model.Users.*;
 import View.AdminView;
 import View.CustomerView;
@@ -23,9 +27,17 @@ void main() {
     UserManager users = new UserManager();
     RoomManager rooms = new RoomManager();
     ReservationManager reservationManager = new ReservationManager();
+    Leaderboard leaderboard = new Leaderboard();
+    SessionManager userSession = new SessionManager(leaderboard);
+    // attach observers
+    AdminView adminView = new AdminView(scnr);
+    CustomerView customerView = new CustomerView(scnr);
+    GameMasterView gameMasterView = new GameMasterView(scnr);
+    userSession.attach(customerView);
+    userSession.attach(gameMasterView);
     AdminModel adminModel = new AdminModel(rooms, reservationManager);
-    CustomerModel customerModel = new CustomerModel(reservationManager, reservationManager, rooms, users);
-    GameMasterModel gameMasterModel = new GameMasterModel(reservationManager);
+    CustomerModel customerModel = new CustomerModel(reservationManager, reservationManager, rooms, users, userSession);
+    GameMasterModel gameMasterModel = new GameMasterModel(reservationManager, userSession);
 
     // Create users
     users.addAdmin("admin01", "admin");
@@ -33,7 +45,33 @@ void main() {
     users.addCustomer("Rocky Perez", "abc123", LocalDate.of(1972, 11, 14));
 
     // Create Room
-    rooms.addRoom(1, "default", 90,1, 8, 18, null);
+    List<Hint> r1P1Hints = new ArrayList<>(); // reuse for testing purposes
+    r1P1Hints.add(new Hint("Really?", 1));
+    r1P1Hints.add(new Hint("Disappointing.", 2));
+
+    List<Puzzle> room1Puzzles = new ArrayList<>();
+    room1Puzzles.add(new Puzzle(1,
+            "2+2?",
+            "4",
+            1,
+            20,
+            r1P1Hints
+            ));
+    room1Puzzles.add(new Puzzle(2,
+            "8+9",
+            "17",
+            1,
+            20,
+            r1P1Hints
+            ));
+    room1Puzzles.add(new Puzzle(3,
+            "6*9",
+            "54",
+            2,
+            40,
+            r1P1Hints
+            ));
+    rooms.addRoom(1, "Math :o", 90,1, 8, 18, room1Puzzles);
 
     int login = 0;
     //== INITIALIZATION END ==//
@@ -43,6 +81,9 @@ void main() {
     while (login == 0) {
         //== INPUT GATHERING ==//
         String usernameInput = getUsername(scnr);
+        if (usernameInput.equalsIgnoreCase("exit")) {
+          break;
+        }
         String passwordInput = getPassword(scnr);
 
         //== ATTEMPT LOGIN ==//
@@ -52,39 +93,35 @@ void main() {
 
             case 1:
                 // ADMIN ACCESS
-                AdminView adminView = new AdminView(scnr);
-
                 AdminController adminController = new AdminController(user, adminView, adminModel);
 
                 adminController.start();
-                //login = 0; //reset back to default
+                login = 0; //reset back to default
                 break;
 
             case 2:
                 // CUSTOMER ACCESS
-                CustomerView customerView = new CustomerView(scnr);
-
                 CustomerController customerController = new CustomerController(user, customerView, customerModel);
 
                 customerController.start();
-                //login = 0; //reset back to default
+                login = 0; //reset back to default
                 break;
 
             case 3:
-                GameMasterView gameMasterView = new GameMasterView(scnr);
-
                 GameMasterController gameMasterController = new GameMasterController(user, gameMasterView, gameMasterModel);
 
                 gameMasterController.start();
-                //login = 0; //reset back to default
+                login = 0; //reset back to default
                 break;
 
             case 0:
+                continue;
             default:
                 // FAILED LOGIN
                 System.out.println("Invalid username or password.");
                 break;
         }
+        System.out.println("Logging out...\n");
     }
 
     //== BREAKDOWN ==//
@@ -92,7 +129,7 @@ void main() {
 }
 
 public String getUsername(Scanner scnr) {
-    System.out.print("Enter username: ");
+    System.out.print("Enter username (\"Exit\" to exit): ");
     return scnr.nextLine();
 }
 

@@ -31,7 +31,9 @@ public class ReservationManager implements BookReservation, ReservationSchedule{
         }
         idCounter++;
         Reservation reservation = new Reservation(idCounter, time, room, team);
+        reservation.setStatus(Status.RESERVED);
         getReservations(room).add(reservation);
+        reservedReservations.put(room, getReservations(room));
         return reservation;
     }
 

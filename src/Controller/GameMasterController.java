@@ -1,8 +1,14 @@
 package Controller;
 
+import Model.Reservations.Reservation;
+import Model.Reservations.Status;
+import Model.Session.ActiveSession;
 import Model.Users.User;
 import Model.GameMasterModel;
 import View.GameMasterView;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class GameMasterController {
 
@@ -24,10 +30,10 @@ public class GameMasterController {
         view.displayWelcome(user.getUsername());
 
         // Display GameMaster menu
-        view.displayMessage("1. View Assigned Rooms");
+        view.displayMessage("1. View Reservations");
         view.displayMessage("2. View Team Progress");
-        view.displayMessage("3. Provide Hints");
-        view.displayMessage("4. Monitor Reservations");
+        view.displayMessage("3. Start Reservation");
+        view.displayMessage("4. Monitor Reservations"); // shows active sessions
         view.displayMessage("5. Logout");
 
         // Get Response
@@ -45,11 +51,11 @@ public class GameMasterController {
                 break;
 
             case 3:
-                //provideHints();
+                startReservation();
                 break;
 
             case 4:
-                //monitorReservations();
+                monitorReservations();
                 break;
 
             case 5:
@@ -62,6 +68,72 @@ public class GameMasterController {
         }
 
         start();
+    }
+
+    public void startReservation() {
+        view.displayMessage("Today's Reservations: ");
+        List<Reservation> reservations = List.copyOf(model.getTodayReservations());
+        List<Reservation> pendingReservations = new ArrayList<>();
+
+        // only reservations that are not started
+        for (Reservation r : reservations) {
+            if (r.getStatus() == Status.RESERVED) {
+                pendingReservations.add(r);
+            }
+        }
+
+        int size = pendingReservations.size();
+        view.displayReservations(pendingReservations);
+
+        view.displayMessage("Select a Reservation to Start (0 to exit):");
+
+        int choice = getChoice(size);
+        if (choice == -1) return;
+
+        model.startSession(pendingReservations.get(choice));
+
+        view.displayMessage("Reservation started.");
+    }
+
+    public void monitorReservations() {
+        List<ActiveSession> sessions = model.getActiveSessions();
+        int size = sessions.size();
+        view.displayMessage("Active Sessions:");
+        view.displaySessions(sessions);
+
+        view.displayMessage("Select a room to view (0 to exit):");
+
+        int choice = getChoice(size);
+        if (choice == -1)
+            return;
+
+        ActiveSession session = sessions.get(choice);
+        view.displayMessage("Selected Session: " + session.getSessionId());
+        view.displaySessionOptions();
+        choice = getChoice(2);
+
+        if (choice == -1) return;
+
+        switch (choice) {
+            case 0:
+                view.displayMessage("Hint provided. (NOT FUNCTIONAL)");
+                model.provideHint(session, "PLACEHOLDER HINT");
+                break;
+            case 1:
+                String status = view.getSessionStatus();
+                model.setSessionStatus(session, status);
+                break;
+        }
+    }
+
+    // choice helper
+    private int getChoice(int size) {
+        int choice = view.getSessionId();
+        while (choice > size || choice < 0) {
+            view.displayMessage("Invalid selection. Please try again.");
+            choice = view.getSessionId();
+        }
+        return choice - 1;
     }
 
 }

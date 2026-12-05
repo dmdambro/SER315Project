@@ -5,6 +5,8 @@ package Model;
 import Model.Reservations.ReservationManager;
 import Model.Rooms.*;
 
+import java.util.List;
+
 public class AdminModel {
     //== AUTHENTICATION ==//
     RoomManager roomManager;
@@ -61,6 +63,10 @@ public class AdminModel {
 
     public void manageReservations() {
 
+    }
+
+    public List<Room> getRooms() {
+        return List.copyOf(roomManager.getRooms());
     }
 
     public Room getRoom(int roomID) {

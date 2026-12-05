@@ -136,6 +136,7 @@ public class AdminController {
     }
 
     public void changeStrategy() {
+        view.displayRooms(model.getRooms());
         int roomID = view.getRoomId();
 
         view.displayMessage("\nSelect new scoring strategy: ");

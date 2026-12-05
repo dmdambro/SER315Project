@@ -11,6 +11,7 @@ import Model.Session.Observer.SessionObserver;
 import Model.Session.Observer.SessionSubject;
 import Model.Users.Customer;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -54,6 +55,7 @@ public class SessionManager implements SessionSubject, SessionMaster, SessionPla
 
     public Statistic endSession(ActiveSession session) {
         boolean roomCompleted = session.isComplete();
+        session.setEndTime(LocalDateTime.now());
         Statistic statistic = new Statistic(
                 session.getSessionId(),
                 session.getTotalTime(),
@@ -100,8 +102,8 @@ public class SessionManager implements SessionSubject, SessionMaster, SessionPla
         notifyObservers(session);
     }
 
+    // gm skips current puzzle
     public void recordPuzzleProgress(ActiveSession session) {
-        // gm skips current puzzle
         int skipped = session.getPuzzleNumber();
         session.completePuzzle(0);
         if (session.isComplete()) {
@@ -109,6 +111,13 @@ public class SessionManager implements SessionSubject, SessionMaster, SessionPla
             return;
         }
         session.setSessionProgress("Game Master skipped puzzle " + skipped);
+        notifyObservers(session);
+    }
+
+    @Override
+    public void giveHint(ActiveSession session, String hint) {
+        session.setSessionProgress("GM Hint");
+        session.setLastGMHint(hint);
         notifyObservers(session);
     }
 
@@ -138,6 +147,8 @@ public class SessionManager implements SessionSubject, SessionMaster, SessionPla
 
             if (session.isComplete()) {
                 endSession(session);
+                session.setSessionProgress("Room Complete.");
+                notifyObservers(session);
                 return true;
             }
 

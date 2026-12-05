@@ -3,12 +3,16 @@ package View;
 //== IMPORTS ==//
 import Model.Reservations.Reservation;
 import Model.Rooms.Room;
+import Model.Session.ActiveSession;
+import Model.Session.Observer.SessionObserver;
+import Model.Session.Statistic;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Scanner;
 
-public class CustomerView {
+public class CustomerView implements SessionObserver {
 
     //== ATTRIBUTES ==//
     private Scanner scnr;
@@ -33,14 +37,14 @@ public class CustomerView {
     }
 
     public int getSelection() {
-        return Integer.parseInt(scnr.nextLine());
+        return parseInt();
     }
 
     //== RESERVATION METHODS ==//
 
     public int getRoomId() {
         System.out.print("Enter Room ID: ");
-        return Integer.parseInt(scnr.nextLine().trim());
+        return parseInt();
     }
 
     public void displayRooms(List<Room> rooms) {
@@ -57,7 +61,7 @@ public class CustomerView {
         System.out.println("Age limit: " + room.getAgeLimit());
         System.out.println("Time limit: " + room.getTimeLimitMinutes() + " min");
         System.out.println("Difficulty: " + room.getDifficulty());
-        System.out.println("");
+        System.out.println();
     }
 
     public boolean askYesNo(String prompt) {
@@ -73,7 +77,7 @@ public class CustomerView {
 
     public int getTeamSize() {
         System.out.print("Enter number of team members: ");
-        return Integer.parseInt(scnr.nextLine().trim());
+        return parseInt();
     }
 
     public String getMemberName(int memberNumber) {
@@ -99,7 +103,7 @@ public class CustomerView {
 
     public int getTimeSelection(int maxIndex) {
         System.out.print("Select a time (1-" + maxIndex + "): ");
-        return Integer.parseInt(scnr.nextLine().trim());
+        return parseInt();
     }
 
     public void displayReservationConfirmation(Reservation reservation) {
@@ -108,7 +112,7 @@ public class CustomerView {
         System.out.println("Room: " + reservation.getRoom().getRoomId());
         System.out.println("Time: " + reservation.getDateTime());
         System.out.println("Team: " + reservation.getTeam().getTeamName());
-        System.out.println("");
+        System.out.println();
     }
 
     public int getReservationStepChoice() {
@@ -117,7 +121,53 @@ public class CustomerView {
         System.out.println("2. Change room");
         System.out.println("3. Cancel reservation");
         System.out.print(">> ");
-        return Integer.parseInt(scnr.nextLine().trim());
+        return parseInt();
+    }
+
+    public void displayPuzzle(ActiveSession session) {
+        System.out.println("----- Puzzle " + session.getPuzzleNumber() + "/" + session.getTotalPuzzles() + " -----");
+        System.out.println(session.getCurrentPuzzle().getPrompt());
+    }
+
+    public String getPlayerAnswer() {
+        System.out.print(">> ");
+        return scnr.nextLine().trim();
+    }
+
+    @Override
+    public void update(ActiveSession session) {
+        String progress = session.getSessionProgress();
+        if (progress.equalsIgnoreCase("Session started")
+                || progress.equalsIgnoreCase("Escaped")
+                || progress.equalsIgnoreCase("Session over")
+        ) {
+            System.out.println("[Player] Session #" + session.getSessionId() + " | " + progress);
+        }
+        if (progress.equalsIgnoreCase("GM Hint")) {
+            System.out.println("[Player] Session #" + session.getSessionId() + " | GM Provided Hint: " + session.getLastGMHint());
+        }
+    }
+
+    public void displayStatistics(Statistic stat) {
+        System.out.println("Session " + stat.getSessionId() + " Statistics:");
+        System.out.println("        - Difficulty : " + stat.getRoomDifficulty());
+        System.out.println("        - Completion time : " + stat.getRoomDurationMinutes() + " minutes");
+        System.out.println("        - Hints used : " + stat.getNumHintsUsed());
+        System.out.println("        - Failed attempts : " + stat.getTotalFailedAttempts() + "/" + stat.getTotalAttempts());
+        System.out.println("        - Puzzles completed : " + stat.getCompletedPuzzles());
+        System.out.println("        - Final Score : " + stat.getFinalScore());
+    }
+
+    private int parseInt() {
+        while (true) {
+            System.out.print(">> ");
+            String input = scnr.nextLine().trim();
+            try {
+                return Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Try Again");
+            }
+        }
     }
 
 

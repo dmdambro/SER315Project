@@ -2,6 +2,7 @@ package View;
 
 //== IMPORTS ==//
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Scanner;
 
 import Model.Rooms.Puzzle;
@@ -44,8 +45,13 @@ public class AdminView {
         return parseInt();
     }
 
-    public void displayRooms() {
+    public void displayRooms(List<Room> rooms) {
         //TODO Display all rooms
+        for (Room room : rooms) {
+            System.out.println("Room " + room.getRoomId() + ":");
+            System.out.println("        - Theme: " + room.getTheme());
+            System.out.println("        - Difficulty: " + room.getDifficulty());
+        }
     }
 
     public void displayLeaderboard() {

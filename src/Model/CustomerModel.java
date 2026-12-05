@@ -1,13 +1,16 @@
 package Model;
 
-import Model.Leaderboard;
 import Model.Reservations.BookReservation;
 import Model.Reservations.Reservation;
 import Model.Reservations.ReservationSchedule;
+import Model.Reservations.Status;
 import Model.Rooms.Hint;
 import Model.Rooms.Puzzle;
 import Model.Rooms.Room;
 import Model.Rooms.RoomManager;
+import Model.Session.ActiveSession;
+import Model.Session.SessionPlayer;
+import Model.Session.Statistic;
 import Model.Users.Customer;
 import Model.Users.Team;
 import Model.Users.User;
@@ -23,14 +26,16 @@ public class CustomerModel {
     private final ReservationSchedule reservationSchedule;
     private final RoomManager roomManager;
     private final UserManager userManager;
+    private final SessionPlayer userSession;
 
 
 
-    public CustomerModel(BookReservation booker, ReservationSchedule schedule, RoomManager rooms, UserManager users) {
+    public CustomerModel(BookReservation booker, ReservationSchedule schedule, RoomManager rooms, UserManager users, SessionPlayer userSession) {
         reservationBooker = booker;
         reservationSchedule = schedule;
         roomManager = rooms;
         userManager = users;
+        this.userSession = userSession;
     }
 
     public User register()
@@ -45,12 +50,12 @@ public class CustomerModel {
 
     public void updateReservation(Reservation reservation)
     {
-        return;
+
     }
 
     public void cancelReservation(Reservation reservation)
     {
-        return;
+
     }
 
     public List<Room> getRooms()
@@ -91,7 +96,7 @@ public class CustomerModel {
 
     public void signWaiver(Customer customer)
     {
-        return;
+
     }
 
     public Puzzle getPuzzle()
@@ -99,9 +104,10 @@ public class CustomerModel {
         return null; 
     }
 
-    public boolean checkAnswer(int sessionID, String answer)
+    public boolean checkAnswer(ActiveSession session, String answer)
     {
-        return false;
+        session.setStatus("IN_PROGRESS");
+        return userSession.checkAnswer(answer, session);
     }
 
     public Hint getHint(int sessionID)
@@ -112,5 +118,15 @@ public class CustomerModel {
     public Leaderboard getLeaderboard()
     {
         return null;
-    }   
+    }
+
+    public ActiveSession getActiveSession(Customer customer) {
+        return userSession.getCustomerSession(customer);
+    }
+
+    public Statistic endSession(ActiveSession session) {
+        session.setStatus("Finished");
+        session.getReservation().setStatus(Status.COMPLETED);
+        return userSession.endSession(session);
+    }
 }

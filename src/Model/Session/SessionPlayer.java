@@ -10,4 +10,6 @@ public interface SessionPlayer {
 
     public ActiveSession getCustomerSession(Customer customer);
 
+    public Statistic endSession(ActiveSession session);
+
 }

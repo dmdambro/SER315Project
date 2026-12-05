@@ -115,11 +115,12 @@ void main() {
                 break;
 
             case 0:
+                // FAILED LOGIN
+                System.out.println("\n" + "\u001B[41m" + "Invalid username or password." + "\u001B[0m");
                 continue;
             default:
-                // FAILED LOGIN
-                System.out.println("Invalid username or password.");
-                break;
+                System.out.println("Unknown Error.");
+                return;
         }
         System.out.println("Logging out...\n");
     }
@@ -129,7 +130,7 @@ void main() {
 }
 
 public String getUsername(Scanner scnr) {
-    System.out.print("Enter username (\"Exit\" to exit): ");
+    System.out.print("\nEnter username (\"Exit\" to exit): ");
     return scnr.nextLine();
 }
 

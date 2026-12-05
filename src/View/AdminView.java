@@ -9,7 +9,7 @@ import java.util.Scanner;
 
 public class AdminView {
 
-    private Scanner scnr;
+    private final Scanner scnr;
 
     public AdminView(Scanner sncr) {
         this.scnr = sncr;

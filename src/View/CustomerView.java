@@ -1,7 +1,10 @@
 package View;
 
 //== IMPORTS ==//
+import Model.Leaderboard;
 import Model.Reservations.Reservation;
+import Model.Rooms.Hint;
+import Model.Rooms.Puzzle;
 import Model.Rooms.Room;
 import Model.Session.ActiveSession;
 import Model.Session.Observer.SessionObserver;
@@ -15,7 +18,7 @@ import java.util.Scanner;
 public class CustomerView implements SessionObserver {
 
     //== ATTRIBUTES ==//
-    private Scanner scnr;
+    private final Scanner scnr;
 
     public CustomerView(Scanner sncr) {
         this.scnr = sncr;

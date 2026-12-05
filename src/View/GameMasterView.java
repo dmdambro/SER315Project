@@ -12,7 +12,7 @@ import java.util.Scanner;
 public class GameMasterView implements SessionObserver {
 
     //== ATTRIBUTES ==//
-    private Scanner scnr;
+    private final Scanner scnr;
 
     public GameMasterView(Scanner sncr) {
         this.scnr = sncr;
